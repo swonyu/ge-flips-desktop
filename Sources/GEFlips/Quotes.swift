@@ -63,7 +63,7 @@ struct QuotesTable: View {
                 }
                 Rule()
                 HStack(spacing: 8) {
-                    Text(t.integer(rows.count) + t(" results", " نتيجة")).fontWeight(.medium)
+                    Text(t.integer(rows.count) + t(rows.count == 1 ? " result" : " results", " نتيجة")).fontWeight(.medium)
                     Spacer()
                     if state.page == .watch && !state.favorites.isEmpty {
                         if state.hiddenFavorites > 0 {
@@ -96,7 +96,7 @@ struct Columns {
         extra = width >= 760
         price = min(124, max(87, floor(width * 0.144)))
         net = min(119, max(78, floor(width * 0.121)))
-        roi = min(93, max(68, floor(width * 0.107)))
+        roi = min(99, max(79, floor(width * 0.113)))
         volume = min(101, floor(width * 0.11))
     }
 }
@@ -149,7 +149,8 @@ struct QuoteRow: View {
                     number(q.sell, width: size.price)
                     number(flip.net, width: size.net, profit: true)
                     Text(t.percent(flip.roi)).foregroundStyle(Color.leaf)
-                        .frame(width: size.roi, alignment: .trailing)
+                        .padding(.leading, 9).frame(width: size.roi, alignment: .trailing)
+                        .help(t.percent(flip.roi))
                     if size.extra {
                         Text(t.compact(q.volume)).foregroundStyle(Color.muted)
                             .frame(width: size.volume, alignment: .trailing).help(t.integer(q.volume))

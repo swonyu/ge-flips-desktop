@@ -22,7 +22,7 @@ The script builds a native app for your Mac and signs it locally. You can move i
 
 The first screen uses made-up prices. Find item **4151** or **٤١٥١**, then choose **Use limit**. The sample buy price is 1,426,000 gp and the sell price is 1,472,000 gp. After 29,440 gp of tax, that leaves 16,560 gp per item. At 70 items the estimated total is 1,159,200 gp.
 
-Select a star to save an item. **Manage watchlist** includes saved IDs even when a quote is missing. **Budget** allocates funds in the current sort order, applying the market filters, the four-hour buy limit and your spending cap for each item. It ignores search text. Select an allocation to check the quantity in the calculator.
+Select a star to save an item. **Manage watchlist** includes saved IDs even when a quote is missing. **Budget** allocates funds in the current sort order, applying the market filters, the four-hour buy limit and your spending cap for each item. The smallest per-item cap is one gold piece. The plan ignores search text. Select an allocation to check the quantity in the calculator.
 
 ## Read the estimates
 

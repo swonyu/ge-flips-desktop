@@ -130,10 +130,22 @@ struct BudgetEditor: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Caption(t("Max spend per item", "أقصى إنفاق على غرض واحد"))
+                    HStack {
+                        Caption(t("Max spend per item", "أقصى إنفاق على غرض واحد"))
+                        Spacer(minLength: 6)
+                        if let budget {
+                            let coins = state.capPercent == 100 ? budget : Coins.cap(budget: budget, percent: state.capPercent)
+                            Text(t.coins(coins)).monospacedDigit().font(.system(size: 12, weight: .semibold))
+                                .lineLimit(1).minimumScaleFactor(0.76)
+                        }
+                    }
                     Picker(t("Max spend per item", "أقصى إنفاق على غرض واحد"), selection: $state.capPercent) {
                         ForEach([10,25,50,100], id: \.self) { percent in Text(t.percent(Double(percent))).tag(percent) }
                     }.labelsHidden().pickerStyle(.segmented).accessibilityIdentifier("budget.cap")
+                    if let budget, budget < 10, budget * state.capPercent < 100 {
+                        Text(t("The smallest possible cap is 1 gp.", "أقل حد للإنفاق هو عملة ذهبية واحدة."))
+                            .font(.callout).foregroundStyle(Color.amber)
+                    }
                 }
                 Toggle(t("Watchlist only", "المفضلة فقط"), isOn: $state.favoritesOnly).toggleStyle(.switch)
                     .accessibilityIdentifier("budget.favorites")
